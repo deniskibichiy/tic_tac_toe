@@ -16,16 +16,16 @@ function Gameboard () {
 
 
 function GameController (playerOne = "Player One", playerTwo = "Player Two") {
-    playerOne = createPlayer("Denis", "X");
-    playerTwo = createPlayer("Mike", "O");
+    //playerOne = createPlayer("Denis", "X");
+    //playerTwo = createPlayer("Mike", "O");
     const players = [
         {
-            name: playerOne.name,
-            marker: playerOne.marker
+            name: playerOne.name || "Player One",
+            marker: playerOne.marker || "X"
         },
         {
-            name: playerTwo.name,
-            marker: playerTwo.marker
+            name: playerTwo.name || "Player Two",
+            marker: playerTwo.marker || "O"
         }
     ]; 
     let activePlayer = players[1];
