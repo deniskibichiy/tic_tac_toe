@@ -16,7 +16,6 @@ function Gameboard () {
 
 
 function GameController (playerOne = "Player One", playerTwo = "Player Two") {
-    //const board = Gameboard.getBoard();
     playerOne = createPlayer("Denis", "X");
     playerTwo = createPlayer("Mike", "O");
     const players = [
@@ -46,19 +45,43 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
         }
         board[box].value = currentPlayer.marker;
         console.log(board);
+        checkWinner(board);
         switchPlayersTurn();
         console.log(`${getActivePlayer().name}'s turn.`);
     };
-   
     return {makeMove};
 
 }
 
-const denis = createPlayer("Denis", "X");
-const elvis = createPlayer("Elvis", "O");
+function checkWinner (arrOfGameBoard) {
+    const winningCombinations = [
+    [0, 1, 2],
+    [2, 5, 8],
+    [1, 4, 7],
+    [0, 3, 6], 
+    [6, 7, 8],
+    [3, 4, 5],
+    [0, 4, 8]
+    ];
+
+    winningCombinations.forEach((item) => {
+        [a, b, c] = item;
+        let winningSymbol = currentPlayer.marker;
+        let winner;
+
+        if(
+            arrOfGameBoard[a].value == winningSymbol &&
+            arrOfGameBoard[b].value == winningSymbol &&
+            arrOfGameBoard[c].value == winningSymbol
+        ) {
+            winner = currentPlayer.name;
+            console.log(`${currentPlayer.name} is the winner!`);
+        }
+    })
+
+}
+
 const game = GameController();
-
-
 
 
 
