@@ -28,7 +28,7 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
             marker: playerTwo.marker
         }
     ]; 
-    let activePlayer = players[0];
+    let activePlayer = players[1];
     const switchPlayersTurn = () => {
         activePlayer = activePlayer === players[0] ? players[1] : players[0];
     };
@@ -44,11 +44,12 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
             return;
         }
         board[box].value = currentPlayer.marker;
-        console.log(board);
+        //console.log(board);
         checkWinner(board);
         switchPlayersTurn();
         console.log(`${getActivePlayer().name}'s turn.`);
     };
+
     return {makeMove};
 
 }
@@ -63,12 +64,11 @@ function checkWinner (arrOfGameBoard) {
     [3, 4, 5],
     [0, 4, 8]
     ];
-
+    let winner;
     winningCombinations.forEach((item) => {
         [a, b, c] = item;
         let winningSymbol = currentPlayer.marker;
-        let winner;
-
+    
         if(
             arrOfGameBoard[a].value == winningSymbol &&
             arrOfGameBoard[b].value == winningSymbol &&
@@ -76,9 +76,20 @@ function checkWinner (arrOfGameBoard) {
         ) {
             winner = currentPlayer.name;
             console.log(`${currentPlayer.name} is the winner!`);
+            resetBoard(arrOfGameBoard);
         }
     })
 
+}
+
+
+function resetBoard (board) {
+    board.forEach((item) => {
+        item.value = null;
+    })
+    console.log("Play new round");
+    console.log(board);
+    
 }
 
 const game = GameController();
