@@ -7,13 +7,27 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div>
-        <input type="text">
-        <input type="text">
-        <button>Start Game</button>
+    <div class="intro">
+        <div class="input">
+            <label for="">Player One Name:</label>
+            <input type="text">
+            <label for="player-one-marker">Your Marker</label>
+            <input type="text">
+        </div>
+        <div class="input">
+            <label for="">PLayer Two Name:</label>
+            <input type="text">
+            <label for="player-two-marker">Your Marker</label>
+            <input type="text">
+        </div>
+        <button id="start-game">Start Game</button>
+    </div>
+    <div class="game-progress">
+        <p id="player-turn"></p>
     </div>
     <div id="container">
     </div>
+
    
     
     <script src="./index.js"></script>

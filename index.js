@@ -34,15 +34,15 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
     const switchPlayersTurn = () => {
         activePlayer = activePlayer === players[0] ? players[1] : players[0];
     };
-
+    const turn_div = document.querySelector("#player-turn");
     const getActivePlayer = () => activePlayer;
-    console.log(`${getActivePlayer().name}'s turn.`);
+    turn_div.textContent = `${getActivePlayer().name}'s turn.`;
     const board = Gameboard().getBoard();
     const getBoard = ()=> board;
     const makeMove = function (box) {
         currentPlayer = getActivePlayer();
         if (board[box].value !== null) {
-            console.log("Box taken by your opponent")
+            alert ("Box taken by your opponent")
             console.log(`${getActivePlayer().name}'s turn.`);
             return;
         }
@@ -51,7 +51,7 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
         checkWinner(board)
         screenController(board);
         switchPlayersTurn();
-        console.log(`${getActivePlayer().name}'s turn.`);
+        turn_div.textContent = `${getActivePlayer().name}'s turn.`;
         return getCurrentBoard;
     };
     return {makeMove, getActivePlayer, getBoard};
@@ -63,6 +63,7 @@ function checkWinner (arrOfGameBoard) {
     [0, 1, 2],
     [2, 5, 8],
     [1, 4, 7],
+    [2,4,6],
     [0, 3, 6], 
     [6, 7, 8],
     [3, 4, 5],
@@ -107,6 +108,11 @@ function screenController (arr) {
         container.appendChild(boxDiv);
     })
 }
+
+const container = document.querySelector("#container").addEventListener("click", (e) => {
+    let selectedBox = e.target.dataset.id
+    game.makeMove(selectedBox);
+})
 
 const game = GameController();
 screenController(game.getBoard());

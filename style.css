@@ -1,7 +1,7 @@
 #container {
     display: grid;
     grid-template-columns: repeat(3, 100px);
-    grid-template-rows: repeat(3, auto);
+    grid-template-rows: repeat(3, 100px);
 }
 
 
@@ -22,8 +22,31 @@
 
 body {
     display: grid;
-    grid-template-rows: 100px 200px 500px 200px;
+    grid-template-rows: 150px 100px 600px;
 }
 
 
-button
+#start-game {
+    width: 120px;
+    border: 0;
+    padding: 2px;
+    border-radius: 25px;
+    font-size: 20px;
+    cursor:pointer;
+}
+
+.intro div {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+input {
+    width: 200px;
+}
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
