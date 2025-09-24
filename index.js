@@ -6,10 +6,7 @@ function Gameboard () {
     const board = new Array(9);
 
     for (let i = 0; i < board.length; i++) {
-        if (i%2 == 0) {
-            board[i] = {value: null}
-        }
-        else board[i] = {value: null};
+        board[i] = {value: null}
     };
     const getBoard = () => board;
   
@@ -39,6 +36,7 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
     turn_div.textContent = `${getActivePlayer().name}'s turn.`;
     const board = Gameboard().getBoard();
     const getBoard = ()=> board;
+    let numberOfTurns = 0;
     const makeMove = function (box) {
         currentPlayer = getActivePlayer();
         if (board[box].value !== null) {
@@ -47,8 +45,15 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
             return;
         }
         board[box].value = currentPlayer.marker;
+        numberOfTurns += 1;
         let getCurrentBoard = () => board;
-        checkWinner(board)
+        let winner = checkWinner.winner;
+        if (numberOfTurns >= 5) {
+             checkWinner(board);
+        }
+        if (numberOfTurns > 8) {
+            screenController(game.getBoard());
+        }
         screenController(board);
         switchPlayersTurn();
         turn_div.textContent = `${getActivePlayer().name}'s turn.`;
@@ -63,7 +68,7 @@ function checkWinner (arrOfGameBoard) {
     [0, 1, 2],
     [2, 5, 8],
     [1, 4, 7],
-    [2,4,6],
+    [2, 4, 6],
     [0, 3, 6], 
     [6, 7, 8],
     [3, 4, 5],
@@ -80,11 +85,14 @@ function checkWinner (arrOfGameBoard) {
             arrOfGameBoard[c].value == winningSymbol
         ) {
             winner = currentPlayer.name;
-            console.log(`${currentPlayer.name} is the winner!`);
+            let winnerAnnounce = document.querySelector(".winner-announce");
+            winnerAnnounce.textContent = `${currentPlayer.name} is the round winner!`;
             resetBoard(arrOfGameBoard);
         }
-
+        
     });
+    const getWinner = () => winner;
+    return {getWinner}
 
 };
 
@@ -109,11 +117,15 @@ function screenController (arr) {
     })
 }
 
-const container = document.querySelector("#container").addEventListener("click", (e) => {
+const startButton = document.querySelector("#start-game");
+const playerOneName = document.querySelector("#player-one")
+const playerTwoName = document.querySelector("#player-two")
+
+
+    document.querySelector("#container").addEventListener("click", (e) => {
     let selectedBox = e.target.dataset.id
     game.makeMove(selectedBox);
 })
-
 const game = GameController();
 screenController(game.getBoard());
 
