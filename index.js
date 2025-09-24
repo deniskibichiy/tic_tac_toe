@@ -6,18 +6,20 @@ function Gameboard () {
     const board = new Array(9);
 
     for (let i = 0; i < board.length; i++) {
-        board[i] = {value: null};
+        if (i%2 == 0) {
+            board[i] = {value: null}
+        }
+        else board[i] = {value: null};
     };
-
     const getBoard = () => board;
+  
+  
 
     return {getBoard};
 };
 
 
 function GameController (playerOne = "Player One", playerTwo = "Player Two") {
-    //playerOne = createPlayer("Denis", "X");
-    //playerTwo = createPlayer("Mike", "O");
     const players = [
         {
             name: playerOne.name || "Player One",
@@ -28,7 +30,7 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
             marker: playerTwo.marker || "O"
         }
     ]; 
-    let activePlayer = players[1];
+    let activePlayer = players[0];
     const switchPlayersTurn = () => {
         activePlayer = activePlayer === players[0] ? players[1] : players[0];
     };
@@ -36,6 +38,7 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
     const getActivePlayer = () => activePlayer;
     console.log(`${getActivePlayer().name}'s turn.`);
     const board = Gameboard().getBoard();
+    const getBoard = ()=> board;
     const makeMove = function (box) {
         currentPlayer = getActivePlayer();
         if (board[box].value !== null) {
@@ -44,13 +47,14 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
             return;
         }
         board[box].value = currentPlayer.marker;
-        //console.log(board);
-        checkWinner(board);
+        let getCurrentBoard = () => board;
+        checkWinner(board)
+        screenController(board);
         switchPlayersTurn();
         console.log(`${getActivePlayer().name}'s turn.`);
+        return getCurrentBoard;
     };
-
-    return {makeMove};
+    return {makeMove, getActivePlayer, getBoard};
 
 }
 
@@ -78,9 +82,10 @@ function checkWinner (arrOfGameBoard) {
             console.log(`${currentPlayer.name} is the winner!`);
             resetBoard(arrOfGameBoard);
         }
-    })
 
-}
+    });
+
+};
 
 
 function resetBoard (board) {
@@ -90,9 +95,27 @@ function resetBoard (board) {
     console.log("Play new round");
     console.log(board);
     
+};
+function screenController (arr) {
+    const container = document.querySelector("#container");
+    container.innerHTML= ""
+    arr.forEach((item, index)=> {
+        const boxDiv = document.createElement("button");
+        boxDiv.setAttribute("data-id", index);
+        boxDiv.setAttribute("class", "box-div");
+        boxDiv.textContent = item.value || "";
+        container.appendChild(boxDiv);
+    })
 }
 
 const game = GameController();
+screenController(game.getBoard());
+
+
+
+
+
+
 
 
 
