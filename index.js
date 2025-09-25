@@ -47,19 +47,21 @@ function GameController (playerOne = "Player One", playerTwo = "Player Two") {
         board[box].value = currentPlayer.marker;
         numberOfTurns += 1;
         let getCurrentBoard = () => board;
-        let winner = checkWinner.winner;
         if (numberOfTurns >= 5) {
              checkWinner(board);
         }
         if (numberOfTurns > 8) {
             screenController(game.getBoard());
+            resetBoard(board);
+            numberOfTurns = 0;
         }
         screenController(board);
         switchPlayersTurn();
         turn_div.textContent = `${getActivePlayer().name}'s turn.`;
         return getCurrentBoard;
     };
-    return {makeMove, getActivePlayer, getBoard};
+    let turnNumbers = () => numberOfTurns;
+    return {makeMove, getActivePlayer, getBoard, turnNumbers};
 
 }
 
@@ -86,7 +88,7 @@ function checkWinner (arrOfGameBoard) {
         ) {
             winner = currentPlayer.name;
             let winnerAnnounce = document.querySelector(".winner-announce");
-            winnerAnnounce.textContent = `${currentPlayer.name} is the round winner!`;
+            winnerAnnounce.textContent = `${currentPlayer.name} is the previous round winner!`;
             resetBoard(arrOfGameBoard);
         }
         
@@ -123,7 +125,7 @@ const playerTwoName = document.querySelector("#player-two")
 
 
     document.querySelector("#container").addEventListener("click", (e) => {
-    let selectedBox = e.target.dataset.id
+    let selectedBox = e.target.dataset.id;
     game.makeMove(selectedBox);
 })
 const game = GameController();
